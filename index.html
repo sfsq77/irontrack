@@ -6,242 +6,529 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IRONTRACK — Train With Purpose</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   --bg:#090a0c;
-  --panel:#121417;
-  --panel2:#191c20;
+  --panel:#111317;
+  --panel2:#171a20;
+  --border:#252830;
   --orange:#ff7138;
-  --muted:#858991;
-  --white:#f7f7f5;
-  --border:rgba(255,255,255,.07);
+  --orange2:#ff925e;
+  --text:#f5f5f5;
+  --muted:#858993;
+  --green:#64d99a;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:radial-gradient(ellipse at 80% 0%,#2b160e 0%,transparent 35%),var(--bg);
-  color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;
-}
-button{font:inherit;cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;padding:30px 20px;border-right:1px solid var(--border);
-  background:rgba(12,13,15,.85);position:fixed;inset:0 auto 0 0;
-}
-.logo{font:700 24px 'Space Grotesk';letter-spacing:-1px;margin:5px 10px 48px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d0e11;border-right:1px solid var(--border);padding:28px 18px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}
+.logo{font-family:'Barlow Condensed';font-size:32px;font-weight:900;letter-spacing:1px;padding:0 12px 35px}
 .logo span{color:var(--orange)}
-.nav-label{color:#666b73;font-size:10px;letter-spacing:2px;font-weight:700;margin:25px 12px 12px}
-.nav button{
-  display:flex;width:100%;align-items:center;gap:13px;padding:13px 14px;
-  color:#999da5;background:transparent;border:0;border-radius:12px;
-  text-align:left;margin:4px 0;transition:.2s;
-}
-.nav button:hover,.nav button.active{background:#211a17;color:white}
-.nav button.active{box-shadow:inset 3px 0 var(--orange)}
-.nav button.active .ico{color:var(--orange)}
-.ico{width:20px;text-align:center;font-size:17px}
-.main{margin-left:245px;width:calc(100% - 245px);padding:32px 4.5%;max-width:1600px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--orange);font-weight:700}
-h1{font:700 clamp(27px,3vw,39px) 'Space Grotesk';letter-spacing:-1.5px;margin:8px 0}
-.sub{color:var(--muted);font-size:14px}
-.profile{display:flex;align-items:center;gap:12px}
-.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9b61,#7c321c);font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:28px 0}
-.stat,.panel{
- background:linear-gradient(145deg,rgba(29,32,36,.95),rgba(16,18,21,.95));
- border:1px solid var(--border);border-radius:19px;padding:21px;
- box-shadow:0 12px 35px rgba(0,0,0,.15);
-}
-.stat small{color:var(--muted);font-size:12px}
-.stat strong{display:block;font:700 27px 'Space Grotesk';margin:12px 0 5px}
-.orange{color:var(--orange)}
-.content{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.panel h2{font:600 18px 'Space Grotesk';margin:0}
-.tag{font-size:10px;color:var(--orange);background:#382016;padding:7px 10px;border-radius:20px}
-.workout-hero{
- min-height:220px;border-radius:15px;padding:25px;display:flex;flex-direction:column;justify-content:end;
- background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1100&q=85') center/cover;
-}
-.workout-hero h3{font:700 25px 'Space Grotesk';margin:0 0 7px}
-.workout-hero p{color:#c4c4c4;font-size:12px;margin:0 0 18px}
-.primary{
- border:0;background:linear-gradient(135deg,#ff8a50,#ed5727);color:#160d09;
- padding:12px 18px;border-radius:10px;font-weight:800;width:max-content;
- box-shadow:0 5px 22px #ff71382b;transition:.2s
-}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.exercise{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
-.exercise:last-child{border:0}
-.exercise-icon{width:42px;height:42px;border-radius:11px;background:#25282c;display:grid;place-items:center;font-size:19px}
-.exercise strong{font-size:13px}
-.exercise small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.exercise .sets{margin-left:auto;color:#c2c4c8;font-size:11px}
-.progress-track{height:7px;background:#292c30;border-radius:20px;margin:16px 0 9px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#e94f24,#ff9b55);border-radius:20px;transition:width .3s}
-.progress-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-.timer{font:700 38px 'Space Grotesk';margin:20px 0;color:var(--orange)}
-.secondary{background:#24272b;color:white;border:1px solid var(--border);padding:11px 15px;border-radius:10px}
-.section{display:none}
-.section.active{display:block}
-.empty-note{color:var(--muted);font-size:13px;line-height:1.7}
-.mobile-menu{display:none}
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}}
-@media(max-width:650px){
- .sidebar{display:none}.main{margin:0;width:100%;padding:24px 17px}
- .topbar{margin-bottom:25px}.grid{gap:9px}.stat{padding:15px}
- .stat strong{font-size:22px}.mobile-menu{display:block}
+.logo small{display:block;font:600 9px 'DM Sans';letter-spacing:4px;color:var(--muted);margin-top:-3px}
+.nav-label{font-size:10px;color:#656973;letter-spacing:2px;font-weight:700;padding:12px}
+.nav-btn{border:0;background:transparent;color:#999da7;text-align:left;padding:13px 14px;border-radius:10px;margin:3px 0;width:100%;font-size:13px;font-weight:600;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:#211710;color:var(--orange)}
+.nav-btn span{display:inline-block;width:27px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--border);padding:20px 12px 0;color:var(--muted);font-size:11px;line-height:1.7}
+.main{margin-left:245px;width:calc(100% - 245px);padding:35px 5%;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--orange);font-weight:800;margin-bottom:8px}
+h1{font:800 38px 'Barlow Condensed';letter-spacing:.5px}
+.subtitle{font-size:13px;color:var(--muted);margin-top:5px}
+.profile-pill{background:var(--panel);border:1px solid var(--border);padding:9px 14px;border-radius:30px;font-size:12px}
+.profile-pill b{color:var(--orange)}
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(110deg,#21150f,#151313 55%,#111317);border:1px solid #3b251b;border-radius:18px;padding:32px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:'IRON';position:absolute;right:15px;bottom:-60px;font:900 170px 'Barlow Condensed';color:#ffffff06;pointer-events:none}
+.hero h2{font:800 35px 'Barlow Condensed';max-width:460px}
+.hero p{color:#b5a9a2;font-size:13px;margin:9px 0 22px;max-width:420px;line-height:1.7}
+.btn{background:var(--orange);color:#17100c;border:0;border-radius:9px;padding:12px 18px;font-weight:800;font-size:12px;transition:.2s}
+.btn:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn.secondary{background:#252830;color:#eee;border:1px solid #333741}
+.btn.small{padding:9px 13px}
+.btn.outline{background:transparent;border:1px solid var(--orange);color:var(--orange)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+.stat-label{color:var(--muted);font-size:11px}
+.stat-number{font:800 34px 'Barlow Condensed';margin:10px 0 3px}
+.stat-number span{font-size:14px;color:var(--orange)}
+.stat-note{font-size:10px;color:#777d88}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}
+.section-head h2{font:700 23px 'Barlow Condensed'}
+.section-head p{font-size:11px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.workout-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--border)}
+.workout-row:last-child{border:0}
+.workout-icon{width:42px;height:42px;border-radius:10px;background:#281a13;display:grid;place-items:center;font-size:19px}
+.workout-row strong{font-size:12px}
+.workout-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.workout-row .btn{margin-left:auto}
+.goal-track{height:7px;background:#292c33;border-radius:10px;overflow:hidden;margin:16px 0 9px}
+.goal-fill{height:100%;background:var(--orange);border-radius:10px;transition:width .4s}
+.muted{color:var(--muted)}
+.exercise-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.search{background:var(--panel);border:1px solid var(--border);border-radius:9px;color:white;padding:12px 14px;min-width:220px;outline:none}
+.search:focus{border-color:var(--orange)}
+.filter{background:var(--panel);color:#bbb;border:1px solid var(--border);border-radius:9px;padding:10px 13px}
+.exercise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.exercise-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden;cursor:pointer;transition:.25s}
+.exercise-card:hover{transform:translateY(-5px);border-color:#a54c27;box-shadow:0 12px 30px #0005}
+.exercise-card img{width:100%;height:155px;object-fit:cover;background:#1a1c21;display:block}
+.exercise-info{padding:14px}
+.exercise-info strong{font-size:13px}
+.exercise-info small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.tag{display:inline-block;font-size:9px;color:var(--orange);background:#2b1b13;padding:5px 8px;border-radius:5px;margin-top:10px}
+.detail-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail-photo{width:100%;height:320px;object-fit:cover;border-radius:13px;background:#181a20;border:1px solid var(--border)}
+.detail-content h2{font:800 30px 'Barlow Condensed';margin-bottom:8px}
+.detail-content p{color:#a5a8b0;font-size:13px;line-height:1.8;margin:12px 0}
+.detail-content li{font-size:12px;color:#c3c5cb;line-height:1.9;margin-left:18px}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.timer-display{font:800 48px 'Barlow Condensed';letter-spacing:2px;margin:15px 0;color:var(--orange)}
+.timer-panel{margin-top:17px}
+.timer-controls{display:flex;gap:8px;flex-wrap:wrap}
+.timer-controls button{min-width:75px}
+.timer-input{width:85px;background:#0b0c0f;border:1px solid var(--border);color:white;padding:10px;border-radius:8px}
+.session-list{margin-top:15px}
+.session-item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border)}
+.session-item input{accent-color:var(--orange);width:17px;height:17px}
+.session-item label{font-size:12px;flex:1}
+.session-item small{color:var(--muted);font-size:10px}
+.form-group{margin:16px 0}
+.form-group label{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.form-group input{width:100%;max-width:350px}
+.history-item{padding:15px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px}
+.empty{color:var(--muted);font-size:12px;padding:20px 0}
+.mobile-nav{display:none}
+.toast{position:fixed;bottom:25px;right:25px;background:#20242a;border:1px solid #414650;padding:13px 18px;border-radius:10px;font-size:12px;z-index:20;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.exercise-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+.sidebar{display:none}.main{margin:0;width:100%;padding:25px 18px 95px}
+h1{font-size:32px}.hero{padding:24px}.hero h2{font-size:30px}
+.grid2,.detail-layout{grid-template-columns:1fr}.exercise-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+.exercise-card img{height:115px}.exercise-info{padding:10px}.exercise-info strong{font-size:11px}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#101115;border-top:1px solid var(--border);z-index:10;justify-content:space-around;padding:10px 3px}
+.mobile-nav button{background:none;border:0;color:#aaa;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mobile-nav button.active{color:var(--orange)}
+.mobile-nav span{font-size:17px}.topbar{margin-bottom:22px}
+.detail-photo{height:230px}
 }
 </style>
 </head>
 <body>
-<div class="layout">
+<div class="app">
 <aside class="sidebar">
-  <div class="logo">IRON<span>TRACK.</span></div>
+  <div class="logo">IRON<span>TRACK</span><small>TRAIN WITH PURPOSE</small></div>
   <div class="nav-label">WORKSPACE</div>
-  <nav class="nav">
-    <button class="active" onclick="showSection('dashboard',this)"><span class="ico">▦</span> Dashboard</button>
-    <button onclick="showSection('workout',this)"><span class="ico">◈</span> My workout</button>
-    <button onclick="showSection('exercises',this)"><span class="ico">◉</span> Exercises</button>
-    <button onclick="showSection('progress',this)"><span class="ico">↗</span> My progress</button>
-  </nav>
-  <div class="nav-label">PERSONAL</div>
-  <nav class="nav">
-    <button onclick="showSection('profile',this)"><span class="ico">◎</span> Profile</button>
-  </nav>
+  <button class="nav-btn active" data-page="dashboard" onclick="navigate('dashboard')"><span>◫</span>Dashboard</button>
+  <button class="nav-btn" data-page="workout" onclick="navigate('workout')"><span>◉</span>My Workout</button>
+  <button class="nav-btn" data-page="exercises" onclick="navigate('exercises')"><span>▦</span>Exercise Library</button>
+  <div class="nav-label">YOUR ACCOUNT</div>
+  <button class="nav-btn" data-page="progress" onclick="navigate('progress')"><span>↗</span>Progress</button>
+  <button class="nav-btn" data-page="profile" onclick="navigate('profile')"><span>◎</span>Profile</button>
+  <div class="side-bottom">STAY CONSISTENT.<br>GET STRONGER EVERY DAY.<br><span style="color:var(--orange)">IRONTRACK V3</span></div>
 </aside>
 
 <main class="main">
 <header class="topbar">
-  <div><div class="eyebrow">YOUR FITNESS JOURNEY</div><h1 id="greeting">Welcome back.</h1><div class="sub">A stronger version of you starts today.</div></div>
-  <div class="profile"><div class="avatar">I</div></div>
+  <div><div class="eyebrow">YOUR TRAINING SPACE</div><h1 id="pageTitle">DASHBOARD</h1><p class="subtitle" id="pageSubtitle">Every rep counts. Keep moving forward.</p></div>
+  <div class="profile-pill">● <b id="topName">ATHLETE</b></div>
 </header>
 
-<section class="section active" id="dashboard">
-  <div class="grid">
-    <div class="stat"><small>WORKOUTS COMPLETED</small><strong id="workoutCount">0</strong><small class="orange">Keep building consistency</small></div>
-    <div class="stat"><small>TRAINING TIME</small><strong id="totalTime">0 min</strong><small>Time spent training</small></div>
-    <div class="stat"><small>EXERCISES DONE</small><strong id="exerciseCount">0</strong><small>Completed exercises</small></div>
-    <div class="stat"><small>YOUR STREAK</small><strong>0 days</strong><small>Start your streak today</small></div>
+<section class="page active" id="dashboard">
+  <div class="hero">
+    <div class="eyebrow">YOUR NEXT LEVEL STARTS HERE</div>
+    <h2>BUILD STRENGTH.<br>OWN YOUR PROGRESS.</h2>
+    <p>Stay focused, follow your training, and make every workout count. Your progress starts with showing up.</p>
+    <button class="btn" onclick="navigate('workout')">START TRAINING ↗</button>
   </div>
-  <div class="content">
+  <div class="stats">
+    <div class="stat"><div class="stat-label">WORKOUTS COMPLETED</div><div class="stat-number" id="statWorkouts">0</div><div class="stat-note">Total sessions</div></div>
+    <div class="stat"><div class="stat-label">TRAINING TIME</div><div class="stat-number" id="statTime">0 <span>MIN</span></div><div class="stat-note">Minutes recorded</div></div>
+    <div class="stat"><div class="stat-label">EXERCISES DONE</div><div class="stat-number" id="statExercises">0</div><div class="stat-note">Completed movements</div></div>
+    <div class="stat"><div class="stat-label">WEEKLY GOAL</div><div class="stat-number" id="statGoal">0<span>/4</span></div><div class="stat-note">Sessions this week</div></div>
+  </div>
+  <div class="grid2">
     <div class="panel">
-      <div class="panel-head"><h2>Today's training</h2><span class="tag">YOUR PLAN</span></div>
-      <div class="workout-hero">
-        <h3>Upper Body Focus</h3><p>Chest · Back · Shoulders · Arms</p>
-        <button class="primary" onclick="showSection('workout',document.querySelectorAll('.nav button')[1])">Start workout →</button>
+      <div class="section-head" style="margin-top:0"><h2>QUICK START</h2><p>Choose your focus</p></div>
+      <div class="workout-row"><div class="workout-icon">🏋️</div><div><strong>Chest & Triceps</strong><small>Push day · Strength</small></div><button class="btn small" onclick="startPreset('Chest')">START</button></div>
+      <div class="workout-row"><div class="workout-icon">💪</div><div><strong>Back & Biceps</strong><small>Pull day · Strength</small></div><button class="btn small" onclick="startPreset('Back')">START</button></div>
+      <div class="workout-row"><div class="workout-icon">🦵</div><div><strong>Leg Day</strong><small>Lower body · Strength</small></div><button class="btn small" onclick="startPreset('Legs')">START</button></div>
+      <div class="workout-row"><div class="workout-icon">🔥</div><div><strong>Core Training</strong><small>Abs · Stability</small></div><button class="btn small" onclick="startPreset('Abs')">START</button></div>
+    </div>
+    <div class="panel">
+      <div class="section-head" style="margin-top:0"><h2>WEEKLY TARGET</h2></div>
+      <div class="stat-number" id="goalNumber">0 / 4</div>
+      <p class="muted" style="font-size:11px">Workouts completed this week</p>
+      <div class="goal-track"><div class="goal-fill" id="goalFill" style="width:0%"></div></div>
+      <p class="muted" id="goalMessage" style="font-size:11px">Start your first workout to build momentum.</p>
+      <button class="btn secondary small" style="margin-top:20px" onclick="navigate('progress')">VIEW PROGRESS</button>
+    </div>
+  </div>
+  <div class="section-head"><h2>EXPLORE EXERCISES</h2><button class="btn secondary small" onclick="navigate('exercises')">VIEW ALL</button></div>
+  <div class="exercise-grid" id="featuredExercises"></div>
+</section>
+
+<section class="page" id="workout">
+  <div class="hero">
+    <div class="eyebrow">TRAINING SESSION</div>
+    <h2>SHOW UP. PUT IN THE WORK.</h2>
+    <p>Choose exercises, check them off as you complete them, and track your session time.</p>
+    <button class="btn" onclick="finishWorkout()">FINISH WORKOUT ✓</button>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="section-head" style="margin-top:0"><h2 id="workoutName">YOUR SESSION</h2><span class="tag" id="workoutCount">0 COMPLETED</span></div>
+      <div id="sessionList" class="session-list"></div>
+      <button class="btn outline small" style="margin-top:17px" onclick="navigate('exercises')">+ ADD EXERCISES</button>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">SESSION STOPWATCH</div>
+      <div class="timer-display" id="sessionClock">00:00</div>
+      <div class="timer-controls">
+        <button class="btn small" onclick="startSessionTimer()">START</button>
+        <button class="btn secondary small" onclick="pauseSessionTimer()">PAUSE</button>
+        <button class="btn secondary small" onclick="resetSessionTimer()">RESET</button>
       </div>
-      <div style="margin-top:23px" class="panel-head"><h2>Weekly activity</h2><span class="sub">Your sessions</span></div>
-      <div class="progress-track"><div class="progress-fill" id="weeklyBar"></div></div>
-      <div class="progress-row"><span id="weeklyText">0 of 4 workouts completed</span><span id="weeklyPercent">0%</span></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2>Workout preview</h2><span class="tag">TODAY</span></div>
-      <div id="previewList"></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="workout">
-  <div class="panel">
-    <div class="panel-head"><h2>Upper Body Workout</h2><span class="tag">LIVE SESSION</span></div>
-    <p class="sub">Complete your exercises and track your training time.</p>
-    <div class="timer" id="timer">00:00</div>
-    <button class="primary" id="timerButton" onclick="toggleTimer()">Start timer</button>
-    <button class="secondary" onclick="finishWorkout()">Finish workout</button>
-    <div style="margin-top:30px" id="workoutList"></div>
-  </div>
-</section>
-
-<section class="section" id="exercises">
-  <div class="panel">
-    <div class="panel-head"><h2>Exercise library</h2><span class="tag">EXERCISES</span></div>
-    <p class="sub">Explore your training movements.</p>
-    <div id="libraryList"></div>
-  </div>
-</section>
-
-<section class="section" id="progress">
-  <div class="panel">
-    <h2>Your progress</h2>
-    <p class="empty-note">Your workout statistics will appear here as you complete sessions.</p>
-    <div class="grid">
-      <div class="stat"><small>WORKOUTS</small><strong id="progressWorkouts">0</strong></div>
-      <div class="stat"><small>EXERCISES</small><strong id="progressExercises">0</strong></div>
+      <div class="section-head"><h2>REST TIMER</h2></div>
+      <div class="timer-display" id="sessionRestClock">01:30</div>
+      <div class="timer-controls">
+        <button class="btn small" onclick="startSessionRest(90)">90 SEC</button>
+        <button class="btn secondary small" onclick="startSessionRest(60)">60 SEC</button>
+        <button class="btn secondary small" onclick="startSessionRest(120)">2 MIN</button>
+        <button class="btn secondary small" onclick="stopSessionRest()">STOP</button>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="profile">
+<section class="page" id="exercises">
+  <div class="section-head" style="margin-top:0"><h2>FIND YOUR NEXT EXERCISE</h2><p id="exerciseCount"></p></div>
+  <p class="muted" style="font-size:12px">Explore movements, learn proper form, and open a tutorial for each exercise.</p>
+  <div class="exercise-tools">
+    <input class="search" id="exerciseSearch" placeholder="Search exercises..." oninput="renderExercises()">
+    <select class="filter" id="muscleFilter" onchange="renderExercises()">
+      <option value="All">All muscle groups</option>
+      <option>Chest</option><option>Back</option><option>Shoulders</option>
+      <option>Biceps</option><option>Triceps</option><option>Legs</option><option>Abs</option><option>Cardio</option>
+    </select>
+  </div>
+  <div class="exercise-grid" id="exerciseGrid"></div>
+</section>
+
+<section class="page" id="detail">
+  <div class="detail-top"><button class="btn secondary small" onclick="navigate('exercises')">← BACK TO EXERCISES</button></div>
+  <div id="detailContent"></div>
+</section>
+
+<section class="page" id="progress">
+  <div class="stats">
+    <div class="stat"><div class="stat-label">TOTAL WORKOUTS</div><div class="stat-number" id="progressWorkouts">0</div></div>
+    <div class="stat"><div class="stat-label">TOTAL MINUTES</div><div class="stat-number" id="progressMinutes">0</div></div>
+    <div class="stat"><div class="stat-label">EXERCISES COMPLETED</div><div class="stat-number" id="progressExercises">0</div></div>
+    <div class="stat"><div class="stat-label">CURRENT GOAL</div><div class="stat-number" id="progressGoal">4</div></div>
+  </div>
   <div class="panel">
-    <h2>Your profile</h2>
-    <p class="sub">Set up your fitness identity.</p>
-    <label class="sub">Your name</label><br><br>
-    <input id="nameInput" placeholder="Enter your name" style="padding:13px;border-radius:9px;background:#24272b;border:1px solid #333;color:white;width:min(100%,350px)">
-    <br><br><button class="primary" onclick="saveName()">Save profile</button>
+    <div class="section-head" style="margin-top:0"><h2>WORKOUT HISTORY</h2><button class="btn secondary small" onclick="clearHistory()">CLEAR HISTORY</button></div>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <div class="panel">
+    <div class="eyebrow">YOUR ACCOUNT</div><h2 style="font:800 27px 'Barlow Condensed'">ATHLETE PROFILE</h2>
+    <div class="form-group"><label>YOUR NAME</label><input class="search" id="nameInput" placeholder="Enter your name"></div>
+    <div class="form-group"><label>WEEKLY WORKOUT GOAL</label><input class="search" id="goalInput" type="number" min="1" max="14" value="4"></div>
+    <button class="btn" onclick="saveProfile()">SAVE PROFILE</button>
+    <p class="muted" style="font-size:11px;margin-top:15px">Your information is saved in this browser on this device.</p>
   </div>
 </section>
 </main>
 </div>
 
+<nav class="mobile-nav">
+  <button class="active" data-page="dashboard" onclick="navigate('dashboard')"><span>◫</span>Home</button>
+  <button data-page="workout" onclick="navigate('workout')"><span>◉</span>Workout</button>
+  <button data-page="exercises" onclick="navigate('exercises')"><span>▦</span>Exercises</button>
+  <button data-page="progress" onclick="navigate('progress')"><span>↗</span>Progress</button>
+  <button data-page="profile" onclick="navigate('profile')"><span>◎</span>Profile</button>
+</nav>
+<div class="toast" id="toast"></div>
+
 <script>
 const exercises = [
- {name:"Barbell Bench Press",muscle:"Chest",sets:"3 sets × 10 reps",icon:"🏋️"},
- {name:"Lat Pulldown",muscle:"Back",sets:"3 sets × 12 reps",icon:"💪"},
- {name:"Dumbbell Shoulder Press",muscle:"Shoulders",sets:"3 sets × 10 reps",icon:"🏋️"},
- {name:"Dumbbell Bicep Curl",muscle:"Biceps",sets:"3 sets × 12 reps",icon:"💪"},
- {name:"Cable Tricep Pushdown",muscle:"Triceps",sets:"3 sets × 12 reps",icon:"⚡"}
+["Barbell Bench Press","Chest","Compound","3 sets × 8–12 reps",90,"Barbell_Bench_Press","Lie on the bench with your eyes under the bar. Keep your feet planted and shoulder blades pulled back. Lower the bar under control toward your mid-chest, then press upward without bouncing."],
+["Incline Dumbbell Press","Chest","Compound","3 sets × 10 reps",90,"Incline_Dumbbell_Press","Set the bench to a slight incline. Hold dumbbells above your chest, lower them slowly beside your upper chest, then press back up while keeping your wrists steady."],
+["Push-Up","Chest","Bodyweight","3 sets × 10–15 reps",60,"Push-Up","Place your hands slightly wider than shoulder width. Keep your body in a straight line. Lower your chest toward the floor, then push back up. Avoid letting your hips sag."],
+["Cable Chest Fly","Chest","Isolation","3 sets × 12 reps",60,"Cable_Crossover","Stand between the cable handles. Keep a slight bend in your elbows and bring your hands together in front of your chest. Return slowly."],
+["Dumbbell Fly","Chest","Isolation","3 sets × 12 reps",60,"Dumbbell_Fly","Lie on a flat bench with dumbbells above your chest. Open your arms in a controlled arc with slightly bent elbows, then bring them together."],
+["Pull-Up","Back","Compound","3 sets × 6–10 reps",90,"Pull-Up","Grip the bar slightly wider than shoulder width. Start from a controlled hang, pull your chest upward, and lower slowly without swinging."],
+["Lat Pulldown","Back","Compound","3 sets × 10–12 reps",75,"Cable_Lat_Pulldown","Sit with thighs secured. Pull the bar toward your upper chest while driving your elbows down. Avoid leaning far backward. Return slowly."],
+["Barbell Row","Back","Compound","3 sets × 8–10 reps",90,"Bent_Over_Barbell_Row","Hinge at your hips with a neutral back. Pull the bar toward your lower ribs, keeping elbows close, then lower under control."],
+["Seated Cable Row","Back","Compound","3 sets × 12 reps",75,"Seated_Cable_Rows","Sit tall with knees slightly bent. Pull the handle toward your torso, squeeze your shoulder blades, and extend your arms slowly."],
+["Dumbbell Row","Back","Compound","3 sets × 10 reps",75,"Dumbbell_Row","Support one hand on a bench. Keep your back flat and pull the dumbbell toward your hip. Lower slowly and repeat on the other side."],
+["Overhead Press","Shoulders","Compound","3 sets × 8–10 reps",90,"Standing_Military_Press","Hold the bar around shoulder height. Brace your core and press overhead. Avoid excessive arching in your lower back."],
+["Dumbbell Lateral Raise","Shoulders","Isolation","3 sets × 12 reps",60,"Dumbbell_Lateral_Raise","Stand tall with dumbbells at your sides. Raise your arms outward to about shoulder height with soft elbows, then lower slowly."],
+["Face Pull","Shoulders","Isolation","3 sets × 15 reps",60,"Face_Pull","Set a cable rope around face height. Pull toward your face with elbows high and separate the rope ends. Control the return."],
+["Reverse Fly","Shoulders","Isolation","3 sets × 12 reps",60,"Dumbbell_Rear_Delt_Row","Hinge forward with a flat back. Raise your arms outward, focusing on the rear shoulders. Lower with control."],
+["Front Raise","Shoulders","Isolation","3 sets × 12 reps",60,"Dumbbell_Front_Raise","Hold dumbbells in front of your thighs. Raise them to shoulder height without swinging, then lower slowly."],
+["Dumbbell Bicep Curl","Biceps","Isolation","3 sets × 12 reps",60,"Dumbbell_Bicep_Curl","Keep your elbows near your sides. Curl the dumbbells toward your shoulders without swinging your torso. Lower slowly."],
+["Hammer Curl","Biceps","Isolation","3 sets × 10 reps",60,"Hammer_Curls","Hold dumbbells with palms facing each other. Curl while keeping wrists neutral and elbows close to your body."],
+["Barbell Curl","Biceps","Isolation","3 sets × 10 reps",60,"Barbell_Curl","Hold the bar with an underhand grip. Keep your elbows close and curl upward without leaning back. Lower under control."],
+["Concentration Curl","Biceps","Isolation","3 sets × 10 reps",60,"Concentration_Curl","Sit with your elbow supported against your inner thigh. Curl the dumbbell toward your shoulder, then lower slowly."],
+["Cable Curl","Biceps","Isolation","3 sets × 12 reps",60,"Cable_Bicep_Curl","Stand facing the cable machine. Keep your elbows close to your sides and curl the handle upward, then return slowly."],
+["Tricep Pushdown","Triceps","Isolation","3 sets × 12 reps",60,"Triceps_Pushdown","Keep your elbows tucked beside your body. Push the cable handle down until your arms extend, then return slowly."],
+["Overhead Tricep Extension","Triceps","Isolation","3 sets × 10 reps",60,"Dumbbell_Standing_Triceps_Extension","Hold one dumbbell overhead with both hands. Bend your elbows to lower it behind your head, then extend upward carefully."],
+["Close-Grip Bench Press","Triceps","Compound","3 sets × 8–10 reps",90,"Close_Grip_Bench_Press","Use a comfortable narrower grip. Lower the bar toward your lower chest while keeping elbows closer to your body, then press up."],
+["Rope Tricep Extension","Triceps","Isolation","3 sets × 12 reps",60,"Cable_Rope_Overhead_Triceps_Extension","Keep your upper arms stable. Extend your elbows to move the rope downward and slightly apart, then return slowly."],
+["Barbell Squat","Legs","Compound","3 sets × 8–10 reps",120,"Barbell_Squat","Set the bar securely across your upper back. Brace your core, sit down between your hips, and keep your feet planted. Stand by driving through your feet."],
+["Leg Press","Legs","Compound","3 sets × 12 reps",90,"Leg_Press","Place feet about shoulder width on the platform. Lower until comfortable while keeping your hips supported, then press without locking your knees."],
+["Romanian Deadlift","Legs","Compound","3 sets × 10 reps",90,"Romanian_Deadlift","Hold the bar in front of your thighs. Push your hips backward with a slight knee bend, keep your back neutral, then drive your hips forward to stand."],
+["Walking Lunge","Legs","Compound","3 sets × 10 each leg",90,"Dumbbell_Lunge","Step forward and lower both knees with control. Keep your front knee tracking over your foot. Push through the front foot to step forward."],
+["Leg Extension","Legs","Isolation","3 sets × 12 reps",60,"Leg_Extensions","Adjust the machine pad above your ankles. Extend your knees smoothly, pause briefly, and lower with control."],
+["Plank","Abs","Bodyweight","3 sets × 30–60 sec",45,"Plank","Place your forearms on the floor and extend your legs. Keep your body straight, brace your abs, and avoid dropping your hips."],
+["Crunch","Abs","Bodyweight","3 sets × 15 reps",45,"Crunch","Lie on your back with knees bent. Gently curl your shoulders off the floor by tightening your abs. Avoid pulling your neck."],
+["Hanging Knee Raise","Abs","Bodyweight","3 sets × 12 reps",60,"Hanging_Knee_Raise","Hang from a stable bar. Brace your core and lift your knees toward your chest without swinging. Lower slowly."],
+["Russian Twist","Abs","Bodyweight","3 sets × 20 reps",45,"Russian_Twist","Sit with knees bent and lean back slightly. Rotate your torso side to side while keeping the movement controlled."],
+["Mountain Climber","Cardio","Bodyweight","3 sets × 30 sec",45,"Mountain_Climber","Start in a high plank. Drive one knee toward your chest, switch legs, and keep your core engaged."],
+["Jumping Jack","Cardio","Bodyweight","3 sets × 30 sec",45,"Jumping_Jack","Stand tall. Jump your feet outward while raising your arms, then return to the starting position rhythmically."]
 ];
-let seconds=0, interval=null, completed=new Set();
-let stats=JSON.parse(localStorage.getItem("irontrackStats")||'{"workouts":0,"exercises":0,"minutes":0}');
-function save(){localStorage.setItem("irontrackStats",JSON.stringify(stats));}
-function showSection(id,btn){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
+
+const STORAGE_KEY = "irontrack_v3_data";
+let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  name:"ATHLETE", goal:4, workouts:0, minutes:0, exercisesDone:0, history:[]
+};
+let session = [];
+let currentExercise = null;
+let exerciseElapsed = 0;
+let exerciseTimerInterval = null;
+let exerciseRestRemaining = 0;
+let exerciseRestInterval = null;
+let sessionElapsed = 0;
+let sessionInterval = null;
+let sessionRestRemaining = 90;
+let sessionRestInterval = null;
+
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),2400);
+}
+function formatClock(s){
+  s=Math.max(0,Math.floor(s));
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function navigate(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  const titles={dashboard:"DASHBOARD",workout:"MY WORKOUT",exercises:"EXERCISE LIBRARY",detail:"EXERCISE DETAILS",progress:"YOUR PROGRESS",profile:"YOUR PROFILE"};
+  const subtitles={dashboard:"Every rep counts. Keep moving forward.",workout:"Your session. Your effort. Your progress.",exercises:"Learn movements and train with confidence.",detail:"Learn the movement before you lift.",progress:"Consistency is what builds results.",profile:"Set up your training profile."};
+  document.getElementById("pageTitle").textContent=titles[page];
+  document.getElementById("pageSubtitle").textContent=subtitles[page];
+  if(page==="dashboard")renderDashboard();
+  if(page==="workout")renderSession();
+  if(page==="exercises")renderExercises();
+  if(page==="progress")renderProgress();
+  if(page==="profile")loadProfile();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function imageUrl(e){
+  return "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"+e[5]+"/0.jpg";
+}
+function imageFallback(img){
+  img.onerror=null;
+  img.src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80";
+}
+function cardHTML(e){
+  return `<div class="exercise-card" onclick="showDetail('${e[0].replace(/'/g,"\\'")}')">
+    <img src="${imageUrl(e)}" alt="${e[0]}" onerror="imageFallback(this)">
+    <div class="exercise-info"><strong>${e[0]}</strong><small>${e[1]} · ${e[2]}</small><span class="tag">${e[3]}</span></div>
+  </div>`;
 }
 function renderExercises(){
- const html=exercises.map((e,i)=>`<div class="exercise"><div class="exercise-icon">${e.icon}</div><div><strong>${e.name}</strong><small>${e.muscle}</small></div><span class="sets">${e.sets}</span></div>`).join('');
- document.getElementById('previewList').innerHTML=html;
- document.getElementById('libraryList').innerHTML=html;
- document.getElementById('workoutList').innerHTML=exercises.map((e,i)=>`<div class="exercise"><div class="exercise-icon">${e.icon}</div><div><strong>${e.name}</strong><small>${e.sets}</small></div><label class="sets"><input type="checkbox" onchange="completeExercise(${i},this.checked)"> Done</label></div>`).join('');
+  const search=(document.getElementById("exerciseSearch")?.value||"").toLowerCase();
+  const muscle=document.getElementById("muscleFilter")?.value||"All";
+  const filtered=exercises.filter(e=>(muscle==="All"||e[1]===muscle)&&e[0].toLowerCase().includes(search));
+  document.getElementById("exerciseGrid").innerHTML=filtered.map(cardHTML).join("")||'<p class="empty">No exercises found. Try another search.</p>';
+  document.getElementById("exerciseCount").textContent=filtered.length+" EXERCISES";
 }
-function completeExercise(i,checked){
- if(checked)completed.add(i);else completed.delete(i);
- document.getElementById('exerciseCount').textContent=stats.exercises+completed.size;
+function showDetail(name){
+  const e=exercises.find(x=>x[0]===name);
+  if(!e)return;
+  clearInterval(exerciseTimerInterval);exerciseTimerInterval=null;exerciseElapsed=0;
+  clearInterval(exerciseRestInterval);exerciseRestInterval=null;exerciseRestRemaining=0;
+  currentExercise=e;
+  const videoSearch="https://www.youtube.com/results?search_query="+encodeURIComponent(e[0]+" proper form exercise tutorial");
+  document.getElementById("detailContent").innerHTML=`
+    <div class="detail-layout">
+      <div>
+        <img class="detail-photo" src="${imageUrl(e)}" alt="${e[0]}" onerror="imageFallback(this)">
+        <div class="detail-actions">
+          <button class="btn" onclick="window.open('${videoSearch}','_blank','noopener')">▶ WATCH VIDEO TUTORIAL</button>
+          <button class="btn secondary" onclick="addExercise('${e[0].replace(/'/g,"\\'")}')">+ ADD TO WORKOUT</button>
+        </div>
+      </div>
+      <div class="detail-content">
+        <div class="eyebrow">${e[1].toUpperCase()} · ${e[2].toUpperCase()}</div>
+        <h2>${e[0]}</h2>
+        <span class="tag">${e[3]}</span>
+        <p>${e[6]}</p>
+        <h3 style="font-size:13px;margin-top:18px">FORM CHECKLIST</h3>
+        <ul><li>Use a controlled movement.</li><li>Keep your posture stable.</li><li>Do not rush through repetitions.</li><li>Choose a weight you can control safely.</li></ul>
+        <div class="panel timer-panel">
+          <div class="eyebrow">EXERCISE STOPWATCH</div>
+          <div class="timer-display" id="exerciseClock">00:00</div>
+          <div class="timer-controls">
+            <button class="btn small" onclick="startExerciseTimer()">START</button>
+            <button class="btn secondary small" onclick="pauseExerciseTimer()">PAUSE</button>
+            <button class="btn secondary small" onclick="resetExerciseTimer()">RESET</button>
+          </div>
+        </div>
+        <div class="panel timer-panel">
+          <div class="eyebrow">REST TIMER</div>
+          <div class="timer-display" id="exerciseRestClock">${formatClock(e[4])}</div>
+          <div class="timer-controls">
+            <button class="btn small" onclick="startExerciseRest(${e[4]})">START ${e[4]} SEC</button>
+            <button class="btn secondary small" onclick="startExerciseRest(60)">60 SEC</button>
+            <button class="btn secondary small" onclick="startExerciseRest(90)">90 SEC</button>
+            <button class="btn secondary small" onclick="stopExerciseRest()">STOP</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  navigate("detail");
 }
-function toggleTimer(){
- if(interval){clearInterval(interval);interval=null;document.getElementById('timerButton').textContent='Resume timer';}
- else{interval=setInterval(()=>{seconds++;document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')},1000);document.getElementById('timerButton').textContent='Pause timer';}
+function startExerciseTimer(){
+  if(exerciseTimerInterval)return;
+  exerciseTimerInterval=setInterval(()=>{
+    exerciseElapsed++;
+    const el=document.getElementById("exerciseClock");
+    if(el)el.textContent=formatClock(exerciseElapsed);
+  },1000);
+}
+function pauseExerciseTimer(){clearInterval(exerciseTimerInterval);exerciseTimerInterval=null;}
+function resetExerciseTimer(){pauseExerciseTimer();exerciseElapsed=0;const el=document.getElementById("exerciseClock");if(el)el.textContent="00:00";}
+function startExerciseRest(seconds){
+  clearInterval(exerciseRestInterval);
+  exerciseRestRemaining=seconds;
+  const el=document.getElementById("exerciseRestClock");
+  if(el)el.textContent=formatClock(exerciseRestRemaining);
+  exerciseRestInterval=setInterval(()=>{
+    exerciseRestRemaining--;
+    const display=document.getElementById("exerciseRestClock");
+    if(display)display.textContent=formatClock(exerciseRestRemaining);
+    if(exerciseRestRemaining<=0){clearInterval(exerciseRestInterval);exerciseRestInterval=null;toast("Rest finished. Ready for the next set?");}
+  },1000);
+}
+function stopExerciseRest(){
+  clearInterval(exerciseRestInterval);exerciseRestInterval=null;
+  exerciseRestRemaining=0;
+  const el=document.getElementById("exerciseRestClock");if(el)el.textContent="00:00";
+}
+function addExercise(name){
+  if(session.some(x=>x.name===name)){toast("Already in your workout.");return;}
+  session.push({name,done:false});
+  renderSession();toast("Exercise added to your workout.");
+}
+function startPreset(group){
+  session=exercises.filter(e=>e[1]===group).slice(0,5).map(e=>({name:e[0],done:false}));
+  document.getElementById("workoutName").textContent=group.toUpperCase()+" SESSION";
+  renderSession();navigate("workout");
+}
+function renderSession(){
+  const el=document.getElementById("sessionList");
+  if(!session.length){el.innerHTML='<p class="empty">Your workout is empty. Add exercises from the exercise library.</p>';}
+  else el.innerHTML=session.map((item,i)=>{
+    const e=exercises.find(x=>x[0]===item.name);
+    return `<div class="session-item"><input type="checkbox" ${item.done?"checked":""} onchange="toggleExercise(${i},this.checked)"><label>${item.name}<small style="display:block">${e?.[3]||""}</small></label><button class="btn secondary small" onclick="showDetail('${item.name.replace(/'/g,"\\'")}')">VIEW</button><button class="btn secondary small" onclick="removeExercise(${i})">×</button></div>`;
+  }).join("");
+  const done=session.filter(x=>x.done).length;
+  document.getElementById("workoutCount").textContent=done+" / "+session.length+" COMPLETED";
+}
+function toggleExercise(i,checked){
+  session[i].done=checked;renderSession();
+}
+function removeExercise(i){session.splice(i,1);renderSession();}
+function startSessionTimer(){
+  if(sessionInterval)return;
+  sessionInterval=setInterval(()=>{sessionElapsed++;document.getElementById("sessionClock").textContent=formatClock(sessionElapsed);},1000);
+}
+function pauseSessionTimer(){clearInterval(sessionInterval);sessionInterval=null;}
+function resetSessionTimer(){pauseSessionTimer();sessionElapsed=0;document.getElementById("sessionClock").textContent="00:00";}
+function startSessionRest(seconds){
+  clearInterval(sessionRestInterval);sessionRestRemaining=seconds;
+  document.getElementById("sessionRestClock").textContent=formatClock(seconds);
+  sessionRestInterval=setInterval(()=>{
+    sessionRestRemaining--;
+    document.getElementById("sessionRestClock").textContent=formatClock(sessionRestRemaining);
+    if(sessionRestRemaining<=0){clearInterval(sessionRestInterval);sessionRestInterval=null;toast("Rest finished. Let's go!");}
+  },1000);
+}
+function stopSessionRest(){
+  clearInterval(sessionRestInterval);sessionRestInterval=null;sessionRestRemaining=0;
+  document.getElementById("sessionRestClock").textContent="00:00";
 }
 function finishWorkout(){
- if(!seconds&&!completed.size){alert('Start your workout and complete an exercise first.');return;}
- if(interval)clearInterval(interval);interval=null;
- stats.workouts++;stats.exercises+=completed.size;stats.minutes+=Math.ceil(seconds/60);save();
- completed.clear();seconds=0;document.getElementById('timer').textContent='00:00';document.getElementById('timerButton').textContent='Start timer';
- renderExercises();updateStats();showSection('dashboard',document.querySelectorAll('.nav button')[0]);
- alert('Workout saved. Great work!');
+  const done=session.filter(x=>x.done);
+  if(!done.length){toast("Complete at least one exercise first.");return;}
+  const mins=Math.max(1,Math.round(sessionElapsed/60));
+  data.workouts++;data.minutes+=mins;data.exercisesDone+=done.length;
+  data.history.unshift({date:new Date().toLocaleDateString(),minutes:mins,count:done.length,items:done.map(x=>x.name)});
+  save();pauseSessionTimer();resetSessionTimer();stopSessionRest();
+  session=[];renderSession();renderDashboard();toast("Workout saved. Great work!");
+  navigate("progress");
 }
-function updateStats(){
- document.getElementById('workoutCount').textContent=stats.workouts;
- document.getElementById('totalTime').textContent=stats.minutes+' min';
- document.getElementById('exerciseCount').textContent=stats.exercises;
- document.getElementById('progressWorkouts').textContent=stats.workouts;
- document.getElementById('progressExercises').textContent=stats.exercises;
- let pct=Math.min(100,stats.workouts%5/4*100);
- document.getElementById('weeklyBar').style.width=pct+'%';
- document.getElementById('weeklyPercent').textContent=Math.round(pct)+'%';
- document.getElementById('weeklyText').textContent=(stats.workouts%5)+' of 4 workouts completed';
+function renderDashboard(){
+  document.getElementById("topName").textContent=data.name.toUpperCase();
+  document.getElementById("statWorkouts").textContent=data.workouts;
+  document.getElementById("statTime").innerHTML=data.minutes+' <span>MIN</span>';
+  document.getElementById("statExercises").textContent=data.exercisesDone;
+  const weekly=getWeeklyCount();
+  document.getElementById("statGoal").innerHTML=weekly+'<span>/'+data.goal+'</span>';
+  document.getElementById("goalNumber").textContent=weekly+" / "+data.goal;
+  document.getElementById("goalFill").style.width=Math.min(100,weekly/data.goal*100)+"%";
+  document.getElementById("goalMessage").textContent=weekly>=data.goal?"Weekly goal reached. Excellent work!":(data.goal-weekly)+" more workout(s) to reach your goal.";
+  document.getElementById("featuredExercises").innerHTML=[exercises[0],exercises[5],exercises[24]].map(cardHTML).join("");
 }
-function saveName(){
- const name=document.getElementById('nameInput').value.trim();
- if(name){localStorage.setItem('irontrackName',name);document.getElementById('greeting').textContent='Welcome back, '+name+'.';}
+function getWeeklyCount(){
+  const now=new Date();
+  const start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);
+  return data.history.filter(h=>h.timestamp&&h.timestamp>=start.getTime()).length;
 }
-const savedName=localStorage.getItem('irontrackName');
-if(savedName)document.getElementById('greeting').textContent='Welcome back, '+savedName+'.';
-renderExercises();updateStats();
+function renderProgress(){
+  document.getElementById("progressWorkouts").textContent=data.workouts;
+  document.getElementById("progressMinutes").textContent=data.minutes;
+  document.getElementById("progressExercises").textContent=data.exercisesDone;
+  document.getElementById("progressGoal").textContent=data.goal;
+  document.getElementById("historyList").innerHTML=data.history.length?data.history.map(h=>`<div class="history-item"><span><b>${h.date}</b><small class="muted" style="display:block;margin-top:5px">${h.count} exercises completed</small></span><span>${h.minutes} min</span></div>`).join(""):'<p class="empty">No workouts saved yet. Your completed sessions will appear here.</p>';
+}
+function clearHistory(){
+  if(!confirm("Clear all workout history and reset your training statistics?"))return;
+  data.workouts=0;data.minutes=0;data.exercisesDone=0;data.history=[];save();renderProgress();renderDashboard();toast("Workout history cleared.");
+}
+function loadProfile(){
+  document.getElementById("nameInput").value=data.name==="ATHLETE"?"":data.name;
+  document.getElementById("goalInput").value=data.goal;
+}
+function saveProfile(){
+  const name=document.getElementById("nameInput").value.trim();
+  const goal=parseInt(document.getElementById("goalInput").value,10);
+  if(!name){toast("Enter your name first.");return;}
+  if(!Number.isFinite(goal)||goal<1||goal>14){toast("Choose a goal between 1 and 14.");return;}
+  data.name=name;data.goal=goal;save();renderDashboard();toast("Profile saved!");
+}
+renderDashboard();
+renderExercises();
+renderSession();
 </script>
 </body>
 </html>
